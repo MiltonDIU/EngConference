@@ -148,12 +148,23 @@ class ReviewerService
     }
 
     /**
-     * Sets one common password on every reviewer-only account. Returns how many were changed.
+     * Every user with at least one assigned paper, including authors and admins who also review.
      */
-    public static function setPasswordForImportedReviewers(string $password): int
+    public static function allReviewersQuery()
     {
+        return User::whereHas('reviewPapers');
+    }
+
+    /**
+     * Sets one common password on every reviewer-only account, or on every reviewer when
+     * $allReviewers is true. Returns how many were changed.
+     */
+    public static function setPasswordForImportedReviewers(string $password, bool $allReviewers = false): int
+    {
+        $query = $allReviewers ? self::allReviewersQuery() : self::importedOnlyReviewersQuery();
+
         $count = 0;
-        self::importedOnlyReviewersQuery()->each(function (User $user) use ($password, &$count) {
+        $query->each(function (User $user) use ($password, &$count) {
             $user->password = $password; // hashed by User::setPasswordAttribute
             $user->save();
             $count++;

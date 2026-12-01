@@ -9,15 +9,20 @@ class SetImportedReviewerPassword extends Command
 {
     protected $signature = 'reviewers:set-password
                             {--password= : The common password (asked for if omitted)}
+                            {--all : Every reviewer, including authors and admins who also review}
                             {--dry-run : Only list the accounts that would change}';
 
-    protected $description = 'Set one common password on reviewer accounts created by the session-chair import (accounts whose only role is Reviewer)';
+    protected $description = 'Set one common password on reviewer accounts created by the session-chair import (accounts whose only role is Reviewer), or on every reviewer with --all';
 
     public function handle(): int
     {
-        $users = ReviewerService::importedOnlyReviewersQuery()->orderBy('email')->pluck('email');
+        $all = (bool) $this->option('all');
+        $query = $all ? ReviewerService::allReviewersQuery() : ReviewerService::importedOnlyReviewersQuery();
+        $users = $query->orderBy('email')->pluck('email');
 
-        $this->info($users->count() . ' reviewer-only accounts (authors and admins are not touched).');
+        $this->info($all
+            ? $users->count() . ' reviewer accounts, including authors and admins who also review.'
+            : $users->count() . ' reviewer-only accounts (authors and admins are not touched).');
         if ($this->output->isVerbose() || $this->option('dry-run')) {
             $users->each(fn ($email) => $this->line('  ' . $email));
         }
@@ -36,7 +41,7 @@ class SetImportedReviewerPassword extends Command
             return self::SUCCESS;
         }
 
-        $count = ReviewerService::setPasswordForImportedReviewers($password);
+        $count = ReviewerService::setPasswordForImportedReviewers($password, $all);
         $this->info('Password set on ' . $count . ' accounts.');
 
         return self::SUCCESS;
