@@ -23,6 +23,13 @@
                         Papers</a></li>
                 <li><a href="{{ Route::current()->getName() != 'home' ? route('home') : '' }}#schedule">Schedule</a>
                 </li>
+                <li class="menu-has-children">
+                    <a href="{{ route('proceedings') }}" target="_blank" rel="noopener">Proceedings</a>
+                    <ul>
+                        <li><a href="{{ route('proceedings') }}" target="_blank" rel="noopener">Interactive Flipbook</a></li>
+                        <li><a href="{{ route('proceedings.pdf') }}">Download PDF</a></li>
+                    </ul>
+                </li>
                 <li><a href="{{ Route::current()->getName() != 'home' ? route('home') : '' }}#speakers">Speakers</a>
                 </li>
                 <li><a href="{{ Route::current()->getName() != 'home' ? route('home') : '' }}#advisors">Advisors</a>
@@ -60,6 +67,63 @@
 </header>
 
 <style>
+    @media (min-width: 1368px) {
+        #header .container-fluid {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: nowrap;
+        }
+
+        #header #logo,
+        #nav-menu-container {
+            float: none;
+        }
+
+        #header #logo {
+            flex-shrink: 0;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            flex-wrap: nowrap;
+        }
+
+        .nav-menu.sf-arrows > li.menu-has-children > a.sf-with-ul {
+            padding-right: 22px;
+        }
+
+        .nav-menu.sf-arrows > li.menu-has-children > a.sf-with-ul:after {
+            right: 6px;
+        }
+    }
+
+    @media (max-width: 1560px) and (min-width: 1368px) {
+        #header #logo img {
+            width: 165px;
+        }
+
+        .nav-menu > li {
+            margin-left: 3px;
+        }
+
+        .nav-menu > li > a {
+            padding: 8px 5px;
+            font-size: 13px;
+        }
+
+        .nav-menu.sf-arrows > li.menu-has-children > a.sf-with-ul {
+            padding-right: 20px;
+        }
+
+        .nav-menu li.buy-tickets a {
+            padding: 7px 14px;
+            margin-left: 4px;
+            font-size: 12.5px;
+        }
+    }
+
     @media (max-width: 1367px) {
         #nav-menu-container {
             display: none !important;

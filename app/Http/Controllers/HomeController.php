@@ -420,4 +420,24 @@ $link = true;
         return view('main.call_for_pepper',compact('settings'));
     }
 
+    public function proceedings()
+    {
+        $path = public_path('documents/proceedings.html');
+        abort_unless(file_exists($path), 404);
+
+        return response()->file($path, [
+            'Content-Type' => 'text/html; charset=UTF-8',
+        ]);
+    }
+
+    public function proceedingsPdf()
+    {
+        $path = public_path('documents/proceedings.pdf');
+        abort_unless(file_exists($path), 404);
+
+        return response()->download($path, 'BNC_2026_Proceedings.pdf', [
+            'Content-Type' => 'application/pdf',
+        ]);
+    }
+
 }

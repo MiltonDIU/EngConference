@@ -73,6 +73,8 @@ Route::get('/clear-cache', function() {
 
 
 Route::get('call-for-papers', [HomeController::class,'callForPepper'])->name('callForPepper');
+Route::get('proceedings', [HomeController::class, 'proceedings'])->name('proceedings');
+Route::get('proceedings-pdf', [HomeController::class, 'proceedingsPdf'])->name('proceedings.pdf');
 
 
 Route::get('unsubscribe/{unsubscribe_link}', [HomeController::class,'unsubscribe'])->name('data-banks.unsubscribe');
